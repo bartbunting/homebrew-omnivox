@@ -55,7 +55,7 @@ export OMNIVOX_PROGRAM="$(brew --prefix omnivox-pre)/bin/omnivox"
 Use this explicit executable in your testing Emacs session; do not force-link
 the formula. For device selection, use the paired Emacsvox client and isolated
 profile from the release's
-[Mac testing guide](https://github.com/bartbunting/omnivox/blob/v1.19.0-pre.2/docs/guides/macos-audio-devices.md).
+[Mac testing guide](https://github.com/bartbunting/omnivox/blob/v1.19.0-pre.5/docs/guides/macos-audio-devices.md).
 Physical device switching and audible Mac acceptance remain tester checks.
 
 Upgrade with `brew update` then `brew upgrade omnivox-pre`, and restart the
