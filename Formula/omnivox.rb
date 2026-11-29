@@ -7,12 +7,12 @@ class Omnivox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/bartbunting/omnivox/releases/download/v1.18.0/omnivox-1.18.0-macos-arm64.tar.gz"
-      sha256 "fb110d30ccf56c6e6aefe00af5a14566afe94f33d6123a325bf0002d475171a0"
+      url "https://github.com/bartbunting/omnivox/releases/download/v1.19.0/omnivox-1.19.0-macos-arm64.tar.gz"
+      sha256 "8d3050836f9a7503e01e48d4a0ff693896c8d1d79aef6a02912f03d84db2e11b"
     end
     on_intel do
-      url "https://github.com/bartbunting/omnivox/releases/download/v1.18.0/omnivox-1.18.0-macos-x64.tar.gz"
-      sha256 "24d8058abfd26725623a8c400ff737d5ff7e5c0bfded75f82f08fb5da512781a"
+      url "https://github.com/bartbunting/omnivox/releases/download/v1.19.0/omnivox-1.19.0-macos-x64.tar.gz"
+      sha256 "f64675aee3c27e2de7c85f434abdeb34f0ac8861460f3f149145c3a02df206e9"
     end
   end
 
