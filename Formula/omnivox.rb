@@ -7,12 +7,12 @@ class Omnivox < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/bartbunting/omnivox/releases/download/v1.19.2/omnivox-1.19.2-macos-arm64.tar.gz"
-      sha256 "b4892a3df8ad298add86865348005863e74651fd91c7e9127d98924d12b6f17a"
+      url "https://github.com/bartbunting/omnivox/releases/download/v1.20.0/omnivox-1.20.0-macos-arm64.tar.gz"
+      sha256 "ed7dba696ec15fc841d719cc01b4b22b0c92d32dcd76f1a33960920c21e66582"
     end
     on_intel do
-      url "https://github.com/bartbunting/omnivox/releases/download/v1.19.2/omnivox-1.19.2-macos-x64.tar.gz"
-      sha256 "82589c8d67e9b04d2417d5a3f1204508a030a0e0c316bc8fa731e1c57f889076"
+      url "https://github.com/bartbunting/omnivox/releases/download/v1.20.0/omnivox-1.20.0-macos-x64.tar.gz"
+      sha256 "8b85783167c1922a9927ee0a2ea22f6a8af7e8ccceec8e39320f2fa4bc354240"
     end
   end
 
@@ -29,8 +29,8 @@ class Omnivox < Formula
       Emacsvox uses its own bundled adapter. Configure it to use:
         #{opt_bin}/omnivox
 
-      TGSpeechBox and its voice profiles are included.
-      Other optional engine companions and voice models are installed separately.
+      TGSpeechBox, Clarus, Keynote Gold, Klatter and Glottis TTS are included.
+      Install Piper, Flite, RuTTS and additional voice models separately.
       Keep user-managed files outside Homebrew's Cellar so upgrades preserve them.
       Restart your speech server after upgrading to use the new version.
 
@@ -43,9 +43,12 @@ class Omnivox < Formula
     assert_equal "omnivox #{version}", shell_output("#{bin}/omnivox --version").strip
     assert_match "[espeak:", shell_output("#{bin}/omnivox --engine espeak --list-voices")
 
-    assert_path_exists libexec/"tgspeechbox/omnivox-tgspeechbox-helper"
+    helpers = %w[tgspeechbox clarus keynote klatter glottis]
+    helpers.each do |engine|
+      assert_path_exists libexec/"#{engine}/omnivox-#{engine}-helper"
+    end
 
-    %w[espeak native tgspeechbox].each do |engine|
+    (%w[espeak native] + helpers).each do |engine|
       output = testpath/"#{engine}.wav"
       system bin/"omnivox", "--engine", engine, "--dump-wav", "", output,
              "Homebrew speech synthesis verification."
