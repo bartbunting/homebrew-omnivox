@@ -26,13 +26,14 @@ using the old executable. To remove the Homebrew installation:
 brew uninstall omnivox
 ```
 
-The formula installs the main server, its matching eSpeak NG data, the upstream
-Emacspeak adapter, the RHVoice integration helper, TGSpeechBox with its voice
-profiles and language data, and the release's notices. Apple system speech,
-eSpeak and TGSpeechBox are available without installing separate companions.
-RHVoice still needs a separately installed compatible runtime and voice data;
-including its helper does not establish macOS runtime support. Piper, Flite,
-RuTTS, and user voice models are not installed by this formula.
+The stable formula includes Apple system speech support, eSpeak NG,
+TGSpeechBox, Clarus, Keynote Gold, Klatter and Glottis TTS. To list the
+Clarus voices after installing, run `omnivox --engine clarus --list-voices`.
+
+The formula also installs the upstream Emacspeak adapter, the RHVoice helper
+and the release notices. To use RHVoice, supply a runtime compatible with
+your Mac and the matching voice data. Install Piper, Flite, RuTTS and
+additional voice models separately.
 
 The binaries are taken directly from a published Omnivox release and
 verified against SHA-256 hashes. Homebrew does not compile Rust or create
@@ -142,11 +143,13 @@ brew test bartbunting/omnivox/omnivox
 The `--check` command uses the formula's current version and verifies the
 published downloads without editing it. CI runs on native Apple
 Silicon and Intel Macs. It checks formula style and audit, installation,
-version and voice discovery, WAV synthesis through eSpeak, Apple speech and TGSpeechBox,
-reinstallation, a packaging-revision upgrade using the same upstream payload,
-and uninstallation for both formulas. It also checks that installing and removing
-the keg-only prerelease preserves the stable command. A real upgrade between different Omnivox versions and
-audible speech inside Emacs remain separate acceptance checks.
+version and voice discovery, WAV synthesis through eSpeak, Apple speech and
+TGSpeechBox, reinstallation, a packaging-revision upgrade using the same
+upstream payload, and uninstallation for both formulas. The stable formula
+also checks synthesis through Clarus, Keynote Gold, Klatter and Glottis TTS.
+CI checks that installing and removing the keg-only prerelease preserves the
+stable command. A real upgrade between different Omnivox versions and audible
+speech inside Emacs remain separate acceptance checks.
 
 The formula's license declaration describes the installed upstream payload.
 Upstream component licenses and notices are preserved in `libexec`; see
